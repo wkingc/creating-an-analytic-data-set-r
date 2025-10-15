@@ -1,31 +1,44 @@
 ---
-title: "Creating an Analytic Data Set"
+title: "Creating an Analytic Data Set in R"
 author: "Wade K. Copeland"
+date: last-modified
+date-format: "MMMM DD, YYYY"
+output-file: index.html
 bibliography: creating_an_analytic_data_set.bib
-biblio-style: apalike
-link-citations: yes
-output:  
-  bookdown::html_document2:
-    theme: default
-    highlight: textmate
-    code_folding: show
-    mathjax: default
-    self_contained: TRUE
-    number_sections: FALSE
+format:
+    html:
+        css: style.css
+        embed-resources: true
+        code-overflow: wrap
+        page-layout: full
+        code-fold: false
+        toc: true
+        toc-location: left
+        toc-depth: 2
+        toc-expand: 2
+        html-math-method: katex
+        code-tools:
+            source: true
+            toggle: true
+            caption: "Source Code"
+number-sections: false
+appendix-style: plain
+engine: jupyter
+knitr:
+    opts_knit:
+        root.dir: "./"
 ---
 
 # Introduction
 
-Creating an analytic data set is very important when doing data analysis and will be used to reproduce the results.
-
-An analytic data set should include the following:
+Creating an analytic data set is very important when doing data analysis and will be used to reproduce the results.  An analytic data set should include the following:
 
 * Variables (observed data) used in the analysis
 * Variables (observed data) used to construct other variables used in the analysis
 * Variable labels
 * Variable coding
 
-This presentation uses the R programming language and assumes the end user is taking advantage of RStudio IDE to compile their R markdown files into HTML [@Rlang2019; @Rstudio].  All of the files needed to reproduce these results can be downloaded from the Git repository <a href="https://github.com/wkingc/creating-an-analytic-data-set" target="_blank">https://github.com/wkingc/creating-an-analytic-data-set</a>.
+This tutorial uses the R programming language [@Rlang2019].  All of the files needed to reproduce these results can be downloaded from the Git repository <a href="https://github.com/wkingc/creating-an-analytic-data-set-r" target="_blank">https://github.com/wkingc/creating-an-analytic-data-set-r</a>.
 
 # Libraries
 
@@ -42,7 +55,7 @@ library("DT")
 
 # Example Data
 
-The example data for this presentation will be <b>mpg</b> from the <i>ggplot2</i> package.  From the description in the manual:
+The example data for this tutorial will be <b>mpg</b> from the <i>ggplot2</i> package.  From the description in the manual:
 
 > This dataset contains a subset of the fuel economy data that the EPA makes available <a href="http://fueleconomy.gov" target="_blank">here</a>. It contains only models which had a new release every year between 1999 and 2008 - this was used as a proxy for the popularity of the car.
 
@@ -50,7 +63,7 @@ The example data for this presentation will be <b>mpg</b> from the <i>ggplot2</i
 data(mpg)
 mpg <- data.frame(mpg)
 
-kable(head(mpg), caption = "Header of <b>mpg</b>.", booktabs = TRUE, escape = FALSE) %>% kable_styling(bootstrap_options = c("striped", "hover", "condensed", "responsive"))
+kable(head(mpg), caption = "Header of <b>mpg</b>.", booktabs = TRUE, escape = FALSE, table.attr = "data-quarto-disable-processing=true") %>% kable_styling(bootstrap_options = c("striped", "hover", "condensed", "responsive"))
 ```
 
 # Data Setup
@@ -101,27 +114,27 @@ label(mpg$rn) <- "some random numbers that are generated from a normal distrubti
 label(mpg$party) <- "some random political parties"
 label(mpg$comments) <- "some random comments"
 
-kable(head(mpg), caption = "Header of <b>mpg</b>.", booktabs = TRUE, escape = FALSE) %>% kable_styling(bootstrap_options = c("striped", "hover", "condensed", "responsive"))
+kable(head(mpg), caption = "Header of <b>mpg</b>.", booktabs = TRUE, escape = FALSE, table.attr = "data-quarto-disable-processing=true") %>% kable_styling(bootstrap_options = c("striped", "hover", "condensed", "responsive"))
 ```
 
 # Data Dictionary
 
 After the data is set up, the data dictionary can be printed as follows.
 
+::: {html-table-processing="none"}
 ```{r dataDictionary, eval = TRUE, echo = TRUE, warning = FALSE, message = FALSE}
 html(contents(mpg), 
     sortlevels = TRUE,
     maxlevels = Inf, 
     levelType = "table")
 ```
+:::
 
 # Analytic Data
 
 This analytic data is created using the <i>datatable</i> function of the <i>DT</i> library.  There are many options here, so I will only cover the high points.  For more information check out the excellent documentation <a href="https://rstudio.github.io/DT/" target="_blank">here</a>.
 
 The main things I want to show are the extensions declared by the <i>extensions</i> argument.  The <i>Buttons</i> option creates buttons so that the end user can download the data set in various formats.  The <i>KeyTable</i> allows users to select cells within the table and navigate similar to how they would in spreadsheet software.  The <i>FixedColumns</i> allows us to create fixed columns that follow the cursor and scroll bars.
-
-Another thing to keep in mind is to remove commas from the analytic data set if you want to allow users to export to a CSV format.
 
 ```{r analyticData, eval = TRUE, echo = TRUE, warning = FALSE, message = FALSE}
 commas <- lapply(mpg, grep, pattern = ",")
@@ -148,7 +161,7 @@ datatable(
     ))
 ```
 
-# Session Info
+# R Session Information
 
 ```{r sessionInfo, eval = TRUE, echo = TRUE, results = TRUE, warning = FALSE, message = FALSE}
 sessionInfo()

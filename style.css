@@ -1,0 +1,4 @@
+table, th, td {
+  border: 1px solid #ccc; /* Default border: 1px solid light gray */
+  border-collapse: collapse; /* Prevents double borders */
+}
