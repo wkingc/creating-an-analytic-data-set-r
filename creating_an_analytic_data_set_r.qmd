@@ -4,7 +4,7 @@ author: "Wade K. Copeland"
 date: last-modified
 date-format: "MMMM DD, YYYY"
 output-file: index.html
-bibliography: creating_an_analytic_data_set.bib
+bibliography: references.bib
 format:
     html:
         css: style.css
