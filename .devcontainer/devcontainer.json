@@ -1,0 +1,23 @@
+{
+  "name": "Creating an Analytic Data Set in R",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "vscode",
+  "mounts": [
+    "source=analytic-data-r-renv,target=/home/vscode/.cache/renv,type=volume"
+  ],
+  "postCreateCommand": "Rscript -e 'options(Ncpus = 4); renv::restore(prompt = FALSE)'",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "openai.chatgpt",
+        "ms-vscode.live-server",
+        "quarto.quarto",
+        "REditorSupport.r"
+      ],
+      "settings": {
+        "r.lsp.enabled": false,
+        "livePreview.openPreviewTarget": "Embedded Preview"
+      }
+    }
+  }
+}
