@@ -9,6 +9,9 @@ format:
     html:
         css: style.css
         embed-resources: true
+        include-in-header:
+            text: |
+                <script defer data-external="1" src="https://kingcopeland.com/js/navigation.js"></script>
         code-overflow: wrap
         page-layout: full
         code-fold: false
